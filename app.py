@@ -1,6 +1,7 @@
 import requests
 import streamlit as st
 from google.cloud import storage
+from st_files_connection import FilesConnection
 
 """
 # Virus Radar AI : Is this virus strand pathogenic ?
@@ -9,6 +10,8 @@ from google.cloud import storage
 model_path = ""
 api_url = st.secrets['API_URL']
 bucket_name = st.secrets['BUCKET_NAME']
+conn = st.connection('gcs', type=FilesConnection)
+
 
 def get_available_models(bucket_name: str, prefix: str = "models/"):
     client = storage.Client()

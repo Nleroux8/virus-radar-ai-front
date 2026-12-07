@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "google-cloud-storage>=3.17.3",
+    "st-files-connection>=0.1.0",
     "streamlit>=1.68.0",
 ]
 
