@@ -22,23 +22,23 @@ def get_available_models(bucket_name: str, prefix: str = "models"):
 
 available_models = get_available_models(bucket_name)
 
-selected_model = st.selectbox(
-    "Which model would you like to use for your predictions?",
-    options=list(available_models.keys()),
-    index=None,
-    placeholder="Select model...",
-)
+# selected_model = st.selectbox(
+#     "Which model would you like to use for your predictions?",
+#     options=list(available_models.keys()),
+#     index=None,
+#     placeholder="Select model...",
+# )
 
-if selected_model:
-    model_path = available_models[selected_model]
-    st.write(f"Selected model: `{selected_model}`")
-    st.write(f"Model path: `{model_path}`")
+# if selected_model:
+#     model_path = available_models[selected_model]
+#     st.write(f"Selected model: `{selected_model}`")
+#     st.write(f"Model path: `{model_path}`")
 
 sequence = st.text_input('Input the nucleotide sequence', '')
 params = {
-    'model_path': model_path,
+    # 'model_path': model_path,
     'sequence' : sequence
 }
 if st.button('Predict'):
-    response = requests.get(f"{api_url}/predict", params=params).json()
+    response = requests.get(f"{api_url}/prediction", params=params).json()
     st.write(f"The model predicted that the sequence is {'not' if response['pathogenicity'] == 0 else ''} pathogenic.")
