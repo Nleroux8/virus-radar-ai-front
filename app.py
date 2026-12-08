@@ -12,15 +12,12 @@ api_url = st.secrets['API_URL']
 bucket_name = st.secrets['BUCKET_NAME']
 conn = st.connection('gcs', type=FilesConnection)
 
-
-def get_available_models(bucket_name: str, prefix: str = "models/"):
-    client = storage.Client()
-    bucket = client.bucket(bucket_name)
-    blobs = bucket.list_blobs(prefix=prefix)
+def get_available_models(bucket_name: str, prefix: str = "models"):
+    paths = conn.fs.ls(f"{bucket_name}/{prefix}")
 
     return {
-        blob.name.rsplit("/", 1)[-1].removesuffix("_.joblib").removesuffix("_.keras"): blob.name
-        for blob in blobs
+        path.rsplit("/", 1)[-1].removesuffix("_.joblib").removesuffix("_.keras"): path.removeprefix(f"{bucket_name}/")
+        for path in paths
     }
 
 available_models = get_available_models(bucket_name)
