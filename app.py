@@ -48,7 +48,7 @@ with col2:
             st.session_state['sequence'] = response['sequence']
 with col3:
     if st.button("Non-pathogenic sequence", use_container_width=True, type="secondary"):
-        response = requests.get(f"{api_url}/random_sequence", params={'pathogenicity': 1}).json()
+        response = requests.get(f"{api_url}/random_sequence", params={'pathogenicity': 0}).json()
         st.session_state['sequence'] = response['sequence']
 
 sequence = st.text_input("Enter a nucleotide sequence (A, T, C, G):", value="", key="sequence")
