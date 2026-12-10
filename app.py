@@ -2,10 +2,10 @@ import re
 import requests
 import streamlit as st
 from st_files_connection import FilesConnection
+from streamlit_extras.let_it_rain import rain
 
-"""
-# Virus Radar AI : Is this virus strand pathogenic ?
-"""
+st.markdown('# Virus Radar AI : Is this virus strand pathogenic ?', text_alignment='center')
+st.space(size="small")
 
 model_path = ""
 api_url = st.secrets['API_URL']
@@ -72,4 +72,16 @@ with col5:
 
 result = st.empty()
 if 'response_prediction' in locals():
-    result.write(f"The model predicted that the sequence is {'not' if response_prediction['pathogenicity'] == 0 else ''} pathogenic.")
+    is_pathogenic = response_prediction['pathogenicity'] != 0
+    verdict = "Pathogenic" if is_pathogenic else "Not Pathogenic"
+    sentence = f"The model predicted that the sequence is {'' if is_pathogenic else 'not '}pathogenic."
+
+    result.markdown(f"# {verdict}", text_alignment='center')
+    if verdict == 'Pathogenic':
+        rain(emoji="💀", font_size=64, falling_speed=5, animation_length="infinite")
+    else:
+        st.balloons()
+
+st.space(size="small")
+_, col, _ = st.columns([1, 6, 1])
+col.image("https://64.media.tumblr.com/0c2cb4673821da4a44c4e35cbc31119c/95a527a37cf8f982-83/s540x810/a04978f3437ec91e41861398926edb797fc1c9be.gif")
